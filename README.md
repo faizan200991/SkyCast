@@ -1,4 +1,4 @@
-** SkyCast — Smart Weather Insights in Real-Time**
+## SkyCast — Smart Weather Insights in Real-Time :
 
 SkyCast is a modern, responsive weather dashboard built with React and Vite. It provides real-time weather insights for cities worldwide, featuring a clean UI, fast API-driven data, and smooth user interactions.
 
@@ -62,7 +62,7 @@ Forecast: ![Forecast screenshot](screenshots/forecast.png)
 Weather map (Leaflet): ![Map screenshot](screenshots/map.png)
 Favorites: ![Favorites screenshot](screenshots/favorites.png)
 
-## 🔗 Live Demo
+##  Live Demo
 (https://sky-cast-roan.vercel.app/)
 
 © 2026 SkyCast
