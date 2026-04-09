@@ -1,10 +1,9 @@
-<<<<<<< HEAD
-# SkyCast — Smart Weather Insights in Real-Time
+** SkyCast — Smart Weather Insights in Real-Time**
 
 SkyCast is a modern, responsive weather dashboard built with React and Vite. It provides real-time weather insights for cities worldwide, featuring a clean UI, fast API-driven data, and smooth user interactions.
 
 
-## 🌟 Features
+##  Features
 - City search with instant weather data
 - Current weather: temperature, condition, icon
 - Additional details: humidity, wind speed, feels like
@@ -45,7 +44,7 @@ src/
  ├── index.css
 ```
 
-## 🚀 Getting Started
+##  Getting Started
 1. Install dependencies:
    ```bash
    npm install
@@ -55,7 +54,7 @@ src/
    npm run dev
    ```
 
-## 📱 Screenshots
+##  Screenshots
 
 
 > _Add your screenshots here for phone, computer, and each feature (search, forecast, map, favorites, etc.)_
@@ -67,38 +66,14 @@ src/
 - **Weather map (Leaflet):** ![Map screenshot](screenshots/map.png)
 - **Favorites:** ![Favorites screenshot](screenshots/favorites.png)
 
-- **Mobile view:** ![Mobile screenshot](screenshots/mobile.png)
-- **Desktop view:** ![Desktop screenshot](screenshots/desktop.png)
-- **Search feature:** ![Search screenshot](screenshots/search.png)
-- **Forecast:** ![Forecast screenshot](screenshots/forecast.png)
-- **Weather map:** ![Map screenshot](screenshots/map.png)
-- **Favorites:** ![Favorites screenshot](screenshots/favorites.png)
+
 
 ## 🔑 API Key
 Create a `.env` file in the root and add your OpenWeatherMap API key:
 ```
 VITE_WEATHER_API_KEY=your_api_key_here
 ```
-
-## 🌐 Deployment (Vercel)
-1. Push your code to GitHub.
-2. Go to [vercel.com](https://vercel.com/) and import your repo.
-3. In Vercel project settings, add your API key as an environment variable:
-   - `VITE_WEATHER_API_KEY=your_api_key_here`
-4. Deploy!
-
 ## 🔗 Live Demo
-[Add your live demo link here after deployment]
-
-## 📸 Screenshots
-Add screenshots of your app here. Example:
-![Home Page](screenshots/home.png)
-![Search Result](screenshots/search.png)
-
----
+(https://sky-cast-roan.vercel.app/)
 
 © 2026 SkyCast
-=======
-# SkyCast-
-SkyCast is a modern, responsive weather dashboard built with React and Vite. It provides real-time weather insights for cities worldwide, featuring a clean UI, fast API-driven data, and smooth user interactions.
->>>>>>> 0ec52ddb38b07c08a5b6934c411316aa77a1a810
