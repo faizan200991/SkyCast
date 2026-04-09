@@ -20,13 +20,13 @@ SkyCast is a modern, responsive weather dashboard built with React and Vite. It 
 - See local time for searched city
 - Smooth UI animations
 
-## 🛠️ Tech Stack
+##  Tech Stack
 - React (Vite)
 - Tailwind CSS
 - Axios
 - OpenWeatherMap API
 
-## 📦 Project Structure
+## Project Structure
 ```
 src/
  ├── components/
@@ -56,23 +56,12 @@ src/
 
 ##  Screenshots
 
+Mobile view: ![Mobile screenshot](screenshots/mobile.png)
+Forecast: ![Forecast screenshot](screenshots/forecast.png)
 
-> _Add your screenshots here for phone, computer, and each feature (search, forecast, map, favorites, etc.)_
+Weather map (Leaflet): ![Map screenshot](screenshots/map.png)
+Favorites: ![Favorites screenshot](screenshots/favorites.png)
 
-- **Mobile view:** ![Mobile screenshot](screenshots/mobile.png)
-- **Desktop view:** ![Desktop screenshot](screenshots/desktop.png)
-- **Search feature:** ![Search screenshot](screenshots/search.png)
-- **Forecast:** ![Forecast screenshot](screenshots/forecast.png)
-- **Weather map (Leaflet):** ![Map screenshot](screenshots/map.png)
-- **Favorites:** ![Favorites screenshot](screenshots/favorites.png)
-
-
-
-## 🔑 API Key
-Create a `.env` file in the root and add your OpenWeatherMap API key:
-```
-VITE_WEATHER_API_KEY=your_api_key_here
-```
 ## 🔗 Live Demo
 (https://sky-cast-roan.vercel.app/)
 
