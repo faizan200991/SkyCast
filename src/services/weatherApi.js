@@ -1,3 +1,6 @@
+// Weather alerts removed for free tier compatibility
+
+// AQI feature removed for simplicity
 import axios from "axios";
 
 const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
@@ -14,7 +17,8 @@ export const getWeatherByCity = async (city, unit = "metric") => {
   return response.data;
 };
 
-export const getWeatherByCoords = async (lat, lon) => {
+
+export const getWeatherByCoords = async (lat, lon, unit = "metric") => {
   const response = await axios.get(`${BASE_URL}/weather`, {
     params: {
       lat,
@@ -26,7 +30,8 @@ export const getWeatherByCoords = async (lat, lon) => {
   return response.data;
 };
 
-export const getForecast = async (lat, lon) => {
+
+export const getForecast = async (lat, lon, unit = "metric") => {
   const response = await axios.get(`${BASE_URL}/forecast`, {
     params: {
       lat,

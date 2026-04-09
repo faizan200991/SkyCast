@@ -3,24 +3,28 @@
 
 SkyCast is a modern, responsive weather dashboard built with React and Vite. It provides real-time weather insights for cities worldwide, featuring a clean UI, fast API-driven data, and smooth user interactions.
 
+
 ## 🌟 Features
 - City search with instant weather data
 - Current weather: temperature, condition, icon
 - Additional details: humidity, wind speed, feels like
 - 3–5 day forecast
+- Hourly forecast (next 24 hours)
+- Weather map (clouds layer) with Leaflet and OpenWeatherMap overlays (no unwanted text)
 - Loading spinner and error handling
 - Responsive, mobile-first design
 - Glassmorphism cards, gradient backgrounds, soft shadows
 - Dark/Light mode toggle
 - Auto-detect location
 - Save last search (localStorage)
+- Bookmark favorite cities (add/remove with subtle ✕ icon)
+- See local time for searched city
 - Smooth UI animations
 
 ## 🛠️ Tech Stack
 - React (Vite)
 - Tailwind CSS
 - Axios
-- Chart.js (for future enhancements)
 - OpenWeatherMap API
 
 ## 📦 Project Structure
@@ -30,6 +34,9 @@ src/
  │    ├── SearchBar.jsx
  │    ├── WeatherCard.jsx
  │    ├── Forecast.jsx
+ │    ├── HourlyForecast.jsx
+ │    ├── WeatherMap.jsx
+ │    ├── WeatherFavorites.jsx
  │    ├── Loader.jsx
  ├── services/
  │    ├── weatherApi.js
@@ -47,6 +54,25 @@ src/
    ```bash
    npm run dev
    ```
+
+## 📱 Screenshots
+
+
+> _Add your screenshots here for phone, computer, and each feature (search, forecast, map, favorites, etc.)_
+
+- **Mobile view:** ![Mobile screenshot](screenshots/mobile.png)
+- **Desktop view:** ![Desktop screenshot](screenshots/desktop.png)
+- **Search feature:** ![Search screenshot](screenshots/search.png)
+- **Forecast:** ![Forecast screenshot](screenshots/forecast.png)
+- **Weather map (Leaflet):** ![Map screenshot](screenshots/map.png)
+- **Favorites:** ![Favorites screenshot](screenshots/favorites.png)
+
+- **Mobile view:** ![Mobile screenshot](screenshots/mobile.png)
+- **Desktop view:** ![Desktop screenshot](screenshots/desktop.png)
+- **Search feature:** ![Search screenshot](screenshots/search.png)
+- **Forecast:** ![Forecast screenshot](screenshots/forecast.png)
+- **Weather map:** ![Map screenshot](screenshots/map.png)
+- **Favorites:** ![Favorites screenshot](screenshots/favorites.png)
 
 ## 🔑 API Key
 Create a `.env` file in the root and add your OpenWeatherMap API key:

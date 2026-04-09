@@ -4,7 +4,13 @@ import WeatherCard from "./components/WeatherCard";
 import Forecast from "./components/Forecast";
 import HourlyForecast from "./components/HourlyForecast";
 import Loader from "./components/Loader";
+// import WeatherAlerts from "./components/WeatherAlerts";
+// import AirQuality from "./components/AirQuality";
+import WeatherMap from "./components/WeatherMap";
+import WeatherFavorites from "./components/WeatherFavorites";
+import WeatherAnimationBg from "./components/WeatherAnimationBg";
 import { getWeatherByCity, getWeatherByCoords, getForecast } from "./services/weatherApi";
+
 
 const getLocalStorageCity = () => localStorage.getItem("lastCity") || "";
 const setLocalStorageCity = (city) => localStorage.setItem("lastCity", city);
@@ -12,6 +18,36 @@ const setLocalStorageCity = (city) => localStorage.setItem("lastCity", city);
 function App() {
   const [weather, setWeather] = useState(null);
   const [forecast, setForecast] = useState(null);
+  const [favorites, setFavorites] = useState(() => {
+    const saved = localStorage.getItem("favorites");
+    return saved ? JSON.parse(saved) : [];
+  });
+  // Add/remove favorite city
+  const addFavorite = (city) => {
+    if (!favorites.includes(city)) {
+      const updated = [...favorites, city];
+      setFavorites(updated);
+      localStorage.setItem("favorites", JSON.stringify(updated));
+    }
+  };
+  const removeFavorite = (city) => {
+    const updated = favorites.filter((c) => c !== city);
+    setFavorites(updated);
+    localStorage.setItem("favorites", JSON.stringify(updated));
+  };
+  const selectFavorite = (city) => {
+    handleSearch(city);
+  };
+
+  // Get local time for searched city
+  const getLocalTime = () => {
+    if (!weather || !weather.timezone) return null;
+    const nowUTC = Date.now() + new Date().getTimezoneOffset() * 60000;
+    const local = new Date(nowUTC + 1000 * weather.timezone);
+    return local.toLocaleString(undefined, { hour: '2-digit', minute: '2-digit', hour12: true });
+  };
+  // const [alerts, setAlerts] = useState([]);
+  // const [aqi, setAqi] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [darkMode, setDarkMode] = useState(false);
@@ -48,10 +84,13 @@ function App() {
       setLocalStorageCity(city);
       const forecastData = await getForecast(data.coord.lat, data.coord.lon, searchUnit);
       setForecast(forecastData);
+      // AQI removed for simplicity
     } catch (err) {
       setError("City not found. Try again.");
       setWeather(null);
       setForecast(null);
+      // setAlerts([]);
+      // setAqi(null);
     } finally {
       setLoading(false);
     }
@@ -68,8 +107,11 @@ function App() {
           setLocalStorageCity(data.name);
           const forecastData = await getForecast(latitude, longitude, unit);
           setForecast(forecastData);
+          // AQI removed for simplicity
         } catch (err) {
           setError("Location detection failed.");
+          // setAlerts([]);
+          // setAqi(null);
         } finally {
           setLoading(false);
         }
@@ -82,9 +124,22 @@ function App() {
     }
   };
 
+  // Determine animation condition
+  const getAnimationCondition = () => {
+    if (!weather) return null;
+    const main = weather.weather[0]?.main?.toLowerCase() || "";
+    if (main.includes("rain")) return "rain";
+    if (main.includes("cloud")) return "cloud";
+    if (main.includes("clear")) return "clear";
+    if (main.includes("snow")) return "snow";
+    if (main.includes("thunder")) return "thunder";
+    return null;
+  };
+
   return (
-    <div className={getWeatherTheme()}>
-      <div className="max-w-xl mx-auto px-4 py-8">
+    <div className={getWeatherTheme()} style={{position: 'relative', overflow: 'hidden'}}>
+      <WeatherAnimationBg condition={getAnimationCondition()} />
+      <div className="max-w-xl mx-auto px-4 py-8 relative z-10">
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-3xl font-bold tracking-tight">SkyCast</h1>
           <div className="flex gap-2">
@@ -104,11 +159,16 @@ function App() {
           </div>
         </div>
         <SearchBar onSearch={handleSearch} unit={unit} />
+        <WeatherFavorites favorites={favorites} onSelect={selectFavorite} onRemove={removeFavorite} />
         {error && <div className="mt-4 text-red-500 font-semibold">{error}</div>}
         {loading && <Loader />}
-        {weather && <WeatherCard weather={weather} unit={unit} />}
+        {/* Weather alerts removed for free tier */}
+        {/* AQI removed for simplicity */}
+        {weather && <div className="mb-2 text-sm text-gray-700">Local time: <span className="font-semibold">{getLocalTime()}</span></div>}
+        {weather && <WeatherCard weather={weather} unit={unit} onAddFavorite={addFavorite} isFavorite={favorites.includes(weather.name)} onRemoveFavorite={removeFavorite} />}
         {forecast && <HourlyForecast forecast={forecast} unit={unit} />}
         {forecast && <Forecast forecast={forecast} unit={unit} />}
+        {weather && weather.coord && <WeatherMap lat={weather.coord.lat} lon={weather.coord.lon} />}
       </div>
     </div>
   );
