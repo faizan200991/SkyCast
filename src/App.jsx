@@ -14,8 +14,8 @@ import {
   getWeatherByCity,
   getWeatherByCoords,
   getForecast,
-  MissingWeatherApiKeyError,
 } from "./services/weatherApi";
+import { getWeatherApiErrorMessage } from "./utils/weatherApiErrors.mjs";
 
 
 const getLocalStorageCity = () => localStorage.getItem("lastCity") || "";
@@ -95,13 +95,9 @@ function App() {
       setForecast(forecastData);
       // AQI removed for simplicity
     } catch (err) {
-      setError(
-        err instanceof MissingWeatherApiKeyError
-          ? err.message
-          : err?.response?.status === 404
-            ? `We couldn't find "${normalizedCity}". Check the spelling and try again.`
-            : "Unable to load weather right now. Please try again."
-      );
+      setError(getWeatherApiErrorMessage(err, {
+        notFound: `We couldn't find "${normalizedCity}". Check the spelling and try again.`,
+      }));
       setWeather(null);
       setForecast(null);
       // setAlerts([]);
@@ -124,7 +120,9 @@ function App() {
           setForecast(forecastData);
           // AQI removed for simplicity
         } catch (err) {
-          setError(err instanceof MissingWeatherApiKeyError ? err.message : "Location detection failed.");
+          setError(getWeatherApiErrorMessage(err, {
+            fallback: "Location detection failed.",
+          }));
           // setAlerts([]);
           // setAqi(null);
         } finally {
