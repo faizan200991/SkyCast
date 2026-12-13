@@ -2,16 +2,12 @@
 
 // AQI feature removed for simplicity
 import axios from "axios";
+import { MissingWeatherApiKeyError } from "../utils/weatherApiErrors.mjs";
+
+export { MissingWeatherApiKeyError } from "../utils/weatherApiErrors.mjs";
 
 const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
 const BASE_URL = "https://api.openweathermap.org/data/2.5";
-
-export class MissingWeatherApiKeyError extends Error {
-  constructor() {
-    super("OpenWeatherMap API key is missing. Configure VITE_WEATHER_API_KEY in your .env file and restart the app.");
-    this.name = "MissingWeatherApiKeyError";
-  }
-}
 
 const ensureApiKey = () => {
   if (!API_KEY) {
