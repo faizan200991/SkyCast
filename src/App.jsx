@@ -56,6 +56,7 @@ function App() {
   // const [aqi, setAqi] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [retryRequest, setRetryRequest] = useState(null);
   const [darkMode, setDarkMode] = useState(false);
   const [unit, setUnit] = useState("metric"); // "metric" for Celsius, "imperial" for Fahrenheit
 
@@ -87,12 +88,14 @@ function App() {
 
     setLoading(true);
     setError("");
+    setRetryRequest({ type: "city", city: normalizedCity, unit: searchUnit });
     try {
       const data = await getWeatherByCity(normalizedCity, searchUnit);
       setWeather(data);
       setLocalStorageCity(normalizedCity);
       const forecastData = await getForecast(data.coord.lat, data.coord.lon, searchUnit);
       setForecast(forecastData);
+      setRetryRequest(null);
       // AQI removed for simplicity
     } catch (err) {
       setError(getWeatherApiErrorMessage(err, {
@@ -107,33 +110,49 @@ function App() {
     }
   };
 
-  const autoDetectLocation = () => {
-    if (navigator.geolocation) {
-      setLoading(true);
-      navigator.geolocation.getCurrentPosition(async (pos) => {
-        try {
-          const { latitude, longitude } = pos.coords;
-          const data = await getWeatherByCoords(latitude, longitude, unit);
-          setWeather(data);
-          setLocalStorageCity(data.name);
-          const forecastData = await getForecast(latitude, longitude, unit);
-          setForecast(forecastData);
-          // AQI removed for simplicity
-        } catch (err) {
-          setError(getWeatherApiErrorMessage(err, {
-            fallback: "Location detection failed.",
-          }));
-          // setAlerts([]);
-          // setAqi(null);
-        } finally {
-          setLoading(false);
-        }
-      }, () => {
-        setError("Location permission denied.");
-        setLoading(false);
-      });
-    } else {
+  const autoDetectLocation = (searchUnit = unit) => {
+    if (loading) return;
+    if (!navigator.geolocation) {
+      setRetryRequest(null);
       setError("Geolocation not supported.");
+      return;
+    }
+
+    setRetryRequest({ type: "location", unit: searchUnit });
+    setLoading(true);
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      try {
+        const { latitude, longitude } = pos.coords;
+        const data = await getWeatherByCoords(latitude, longitude, searchUnit);
+        setWeather(data);
+        setLocalStorageCity(data.name);
+        const forecastData = await getForecast(latitude, longitude, searchUnit);
+        setForecast(forecastData);
+        setRetryRequest(null);
+        // AQI removed for simplicity
+      } catch (err) {
+        setError(getWeatherApiErrorMessage(err, {
+          fallback: "Location detection failed.",
+        }));
+        // setAlerts([]);
+        // setAqi(null);
+      } finally {
+        setLoading(false);
+      }
+    }, () => {
+      setRetryRequest(null);
+      setError("Location permission denied.");
+      setLoading(false);
+    });
+  };
+
+  const retryWeatherRequest = () => {
+    if (loading || !retryRequest) return;
+
+    if (retryRequest.type === "city") {
+      handleSearch(retryRequest.city, retryRequest.unit);
+    } else {
+      autoDetectLocation(retryRequest.unit);
     }
   };
 
@@ -173,7 +192,22 @@ function App() {
         </div>
         <SearchBar onSearch={handleSearch} unit={unit} loading={loading} />
         <WeatherFavorites favorites={favorites} onSelect={selectFavorite} onRemove={removeFavorite} />
-        {error && <div className="mt-4 text-red-500 font-semibold">{error}</div>}
+        {error && (
+          <div className="mt-4 text-red-500 font-semibold" role="alert">
+            <span>{error}</span>
+            {retryRequest && (
+              <button
+                type="button"
+                onClick={retryWeatherRequest}
+                disabled={loading}
+                className="keyboard-focus ml-3 underline underline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+                aria-label="Retry weather request"
+              >
+                Try again
+              </button>
+            )}
+          </div>
+        )}
         {loading && <Loader />}
         {/* Weather alerts removed for free tier */}
         {/* AQI removed for simplicity */}
