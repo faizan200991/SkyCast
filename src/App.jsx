@@ -9,6 +9,7 @@ import Loader from "./components/Loader";
 import WeatherMap from "./components/WeatherMap";
 import WeatherFavorites from "./components/WeatherFavorites";
 import WeatherAnimationBg from "./components/WeatherAnimationBg";
+import { normalizeCitySearch } from "./utils/citySearch.mjs";
 import {
   getWeatherByCity,
   getWeatherByCoords,
@@ -81,17 +82,26 @@ function App() {
   }, [unit]);
 
   const handleSearch = async (city, searchUnit = unit) => {
+    const normalizedCity = normalizeCitySearch(city, loading);
+    if (!normalizedCity) return;
+
     setLoading(true);
     setError("");
     try {
-      const data = await getWeatherByCity(city, searchUnit);
+      const data = await getWeatherByCity(normalizedCity, searchUnit);
       setWeather(data);
-      setLocalStorageCity(city);
+      setLocalStorageCity(normalizedCity);
       const forecastData = await getForecast(data.coord.lat, data.coord.lon, searchUnit);
       setForecast(forecastData);
       // AQI removed for simplicity
     } catch (err) {
-      setError(err instanceof MissingWeatherApiKeyError ? err.message : "City not found. Try again.");
+      setError(
+        err instanceof MissingWeatherApiKeyError
+          ? err.message
+          : err?.response?.status === 404
+            ? `We couldn't find "${normalizedCity}". Check the spelling and try again.`
+            : "Unable to load weather right now. Please try again."
+      );
       setWeather(null);
       setForecast(null);
       // setAlerts([]);
@@ -163,7 +173,7 @@ function App() {
             </button>
           </div>
         </div>
-        <SearchBar onSearch={handleSearch} unit={unit} />
+        <SearchBar onSearch={handleSearch} unit={unit} loading={loading} />
         <WeatherFavorites favorites={favorites} onSelect={selectFavorite} onRemove={removeFavorite} />
         {error && <div className="mt-4 text-red-500 font-semibold">{error}</div>}
         {loading && <Loader />}
