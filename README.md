@@ -90,8 +90,8 @@ SkyCast uses the OpenWeatherMap API to retrieve current weather and forecast dat
 1. Create a free account at https://openweathermap.org/.
 2. Navigate to the API Keys section.
 3. Generate or copy your API key.
-4. Create a `.env` file in the root directory.
-5. Add the following environment variable:
+4. Copy `.env.example` to `.env` in the root directory.
+5. Replace the placeholder with your API key:
 
 ```env
 VITE_WEATHER_API_KEY=your_openweathermap_api_key
@@ -99,7 +99,7 @@ VITE_WEATHER_API_KEY=your_openweathermap_api_key
 
 Replace `your_openweathermap_api_key` with your actual API key.
 
-Ensure that `.env` is excluded from Git through `.gitignore`.
+Actual `.env` files are excluded from Git; keep your API key out of commits.
 
 Note: Vite environment variables prefixed with `VITE_` are exposed to the client-side application. Do not use this mechanism for sensitive server-side secrets.
 

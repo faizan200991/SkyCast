@@ -9,7 +9,12 @@ import Loader from "./components/Loader";
 import WeatherMap from "./components/WeatherMap";
 import WeatherFavorites from "./components/WeatherFavorites";
 import WeatherAnimationBg from "./components/WeatherAnimationBg";
-import { getWeatherByCity, getWeatherByCoords, getForecast } from "./services/weatherApi";
+import {
+  getWeatherByCity,
+  getWeatherByCoords,
+  getForecast,
+  MissingWeatherApiKeyError,
+} from "./services/weatherApi";
 
 
 const getLocalStorageCity = () => localStorage.getItem("lastCity") || "";
@@ -86,7 +91,7 @@ function App() {
       setForecast(forecastData);
       // AQI removed for simplicity
     } catch (err) {
-      setError("City not found. Try again.");
+      setError(err instanceof MissingWeatherApiKeyError ? err.message : "City not found. Try again.");
       setWeather(null);
       setForecast(null);
       // setAlerts([]);
@@ -109,7 +114,7 @@ function App() {
           setForecast(forecastData);
           // AQI removed for simplicity
         } catch (err) {
-          setError("Location detection failed.");
+          setError(err instanceof MissingWeatherApiKeyError ? err.message : "Location detection failed.");
           // setAlerts([]);
           // setAqi(null);
         } finally {
