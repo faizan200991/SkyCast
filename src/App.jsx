@@ -158,14 +158,14 @@ function App() {
           <div className="flex gap-2">
             <button
               onClick={() => setDarkMode((d) => !d)}
-              className="px-3 py-1 rounded-lg bg-white/20 text-sm font-semibold border border-white/30 hover:bg-white/30 transition"
+              className="keyboard-focus px-3 py-1 rounded-lg bg-white/20 text-sm font-semibold border border-white/30 hover:bg-white/30 transition"
             >
               {darkMode ? "Light Mode" : "Dark Mode"}
             </button>
             <button
               onClick={() => setUnit(unit === "metric" ? "imperial" : "metric")}
-              className="px-3 py-1 rounded-lg bg-white/20 text-sm font-semibold border border-white/30 hover:bg-white/30 transition"
-              aria-label="Toggle temperature unit"
+              className="keyboard-focus px-3 py-1 rounded-lg bg-white/20 text-sm font-semibold border border-white/30 hover:bg-white/30 transition"
+              aria-label={unit === "metric" ? "Switch to Fahrenheit" : "Switch to Celsius"}
             >
               {unit === "metric" ? "°C" : "°F"}
             </button>

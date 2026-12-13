@@ -17,8 +17,9 @@ const WeatherCard = ({ weather, unit, onAddFavorite, isFavorite, onRemoveFavorit
         {onAddFavorite && !isFavorite && (
           <button
             onClick={() => onAddFavorite(name)}
-            className="ml-2 px-2 py-1 rounded text-xs font-semibold border bg-white/30 border-blue-400 text-blue-800 hover:bg-blue-100"
+            className="keyboard-focus ml-2 px-2 py-1 rounded text-xs font-semibold border bg-white/30 border-blue-400 text-blue-800 hover:bg-blue-100"
             title="Add to Favorites"
+            aria-label={`Add ${name} to favorites`}
           >
             ☆
           </button>
