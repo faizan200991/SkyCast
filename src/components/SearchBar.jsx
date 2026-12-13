@@ -19,11 +19,12 @@ const SearchBar = ({ onSearch, unit, loading }) => {
       <input
         type="text"
         placeholder="Enter city name..."
+        aria-label="Search for a city"
         value={city}
         onChange={(e) => setCity(e.target.value)}
-        className="flex-1 px-4 py-2 rounded-lg bg-white/20 text-white placeholder:text-white/60 focus:outline-none"
+        className="keyboard-focus flex-1 px-4 py-2 rounded-lg bg-white/20 text-white placeholder:text-white/60"
       />
-      <button type="submit" disabled={loading} className="px-4 py-2 rounded-lg bg-blue-500 text-white font-semibold hover:bg-blue-600 transition disabled:cursor-not-allowed disabled:opacity-60">Search</button>
+      <button type="submit" disabled={loading} className="keyboard-focus px-4 py-2 rounded-lg bg-blue-500 text-white font-semibold hover:bg-blue-600 transition disabled:cursor-not-allowed disabled:opacity-60">Search</button>
     </form>
   );
 };
